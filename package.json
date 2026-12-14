@@ -1,0 +1,79 @@
+{
+  "name": "meterlint",
+  "version": "0.1.0",
+  "description": "Zero-dependency static pre-deploy linter that catches serverless, database, and AI bill-bombs and Denial-of-Wallet risks before you deploy.",
+  "keywords": [
+    "linter",
+    "static-analysis",
+    "finops",
+    "cloud-cost",
+    "denial-of-wallet",
+    "serverless",
+    "nextjs",
+    "vercel",
+    "neon",
+    "supabase",
+    "postgres",
+    "ai-sdk",
+    "openai",
+    "anthropic",
+    "sarif",
+    "github-action",
+    "cli",
+    "zero-dependencies"
+  ],
+  "homepage": "https://mds-main.github.io/meterlint/",
+  "bugs": {
+    "url": "https://github.com/mds-main/meterlint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mds-main/meterlint.git"
+  },
+  "license": "MIT",
+  "author": "mds-main",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "meterlint": "./dist/cli.mjs"
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.mjs"
+    }
+  },
+  "files": [
+    "dist/cli.mjs",
+    "dist/index.mjs",
+    "dist/index.d.ts",
+    "dist/core.mjs",
+    "dist/core.d.ts",
+    "dist/types",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dogfood": "node dist/cli.mjs . --fail-on high",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}

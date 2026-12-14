@@ -1,0 +1,56 @@
+name: 'meterlint — Pre-Deploy Bill-Bomb & Denial-of-Wallet Linter'
+description: 'Zero-dependency static analyzer that catches serverless, database, and AI cost bombs before you deploy.'
+author: 'mds-main'
+branding:
+  icon: 'shield'
+  color: 'orange'
+
+inputs:
+  path:
+    description: 'Directory to scan'
+    required: false
+    default: '.'
+  changed-only:
+    description: 'Scan only files changed vs base-ref'
+    required: false
+    default: 'false'
+  base-ref:
+    description: 'Git base ref when changed-only is true (e.g. origin/main)'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Minimum severity to fail the workflow: critical | high | medium | low | none'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'Optional output path for SARIF 2.1.0 report (for GitHub Code Scanning)'
+    required: false
+    default: ''
+  comment:
+    description: 'Post or update a sticky PR summary comment (requires pull-requests: write)'
+    required: false
+    default: 'false'
+  github-token:
+    description: 'GitHub token used for PR comments'
+    required: false
+    default: ${{ github.token }}
+  config:
+    description: 'Optional path to .meterlint.json'
+    required: false
+    default: ''
+
+outputs:
+  score:
+    description: 'Bill-Risk Score (0-100, 100 = cleanest)'
+  findings-count:
+    description: 'Total findings detected'
+  critical-count:
+    description: 'Number of critical findings'
+  high-count:
+    description: 'Number of high findings'
+  sarif-file:
+    description: 'Path to generated SARIF file if sarif-file input was set'
+
+runs:
+  using: 'node20'
+  main: 'dist/action.mjs'

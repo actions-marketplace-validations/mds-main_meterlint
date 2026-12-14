@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a false positive, false negative, crash, or CLI issue
+labels: ["bug"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID (if applicable)
+      placeholder: e.g. ai/missing-max-tokens
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal code snippet that reproduces the issue
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node.js & meterlint version
+      placeholder: e.g. Node 22.10, meterlint 0.1.0

@@ -1,0 +1,35 @@
+name: New Bill-Bomb Rule Proposal
+description: Suggest a new static rule for a cloud, serverless, database, or AI cost trap
+labels: ["enhancement", "rule-request"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - ai
+        - serverless
+        - db
+        - api
+    validations:
+      required: true
+  - type: textarea
+    id: bad_code
+    attributes:
+      label: Vulnerable / expensive pattern (should trigger)
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: good_code
+    attributes:
+      label: Safe / hardened pattern (should NOT trigger)
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Why does this cause a bill spike or Denial-of-Wallet?
+    validations:
+      required: true

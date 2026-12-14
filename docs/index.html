@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>meterlint — Catch Serverless, Database &amp; AI Bill-Bombs Before Deploy</title>
+    <meta
+      name="description"
+      content="Zero-dependency static pre-deploy linter that catches Next.js, Vercel, Neon, Postgres, and AI SDK bill-bombs and Denial-of-Wallet risks in milliseconds."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <span class="badge">Zero runtime deps · 100% local · MIT</span>
+          <a
+            class="github-link"
+            href="https://github.com/mds-main/meterlint"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub →
+          </a>
+        </div>
+        <h1>meterlint</h1>
+        <p class="subtitle">
+          Catch serverless, database, and AI <strong>bill-bombs</strong> and
+          <strong>Denial-of-Wallet</strong> bugs before they hit production.
+        </p>
+        <div class="install-bar">
+          <code id="install-cmd">npx meterlint</code>
+          <button type="button" id="copy-install" class="btn-secondary">Copy</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="playground-card">
+        <div class="playground-header">
+          <div>
+            <h2>Interactive Playground</h2>
+            <p class="muted">Runs 100% in your browser using <code>meterlint/core</code> — your code never leaves this tab.</p>
+          </div>
+          <div class="presets" id="presets"></div>
+        </div>
+
+        <div class="workspace">
+          <div class="editor-pane">
+            <label class="field-label" for="filepath">Virtual file path</label>
+            <input id="filepath" type="text" value="app/api/chat/route.ts" spellcheck="false" />
+            <label class="field-label" for="source">Code or config to lint</label>
+            <textarea id="source" spellcheck="false"></textarea>
+          </div>
+
+          <div class="results-pane">
+            <div class="score-header">
+              <div>
+                <div class="score-label">Bill-Risk Score</div>
+                <div id="score-value" class="score-value">—</div>
+              </div>
+              <div id="severity-pills" class="severity-pills"></div>
+            </div>
+            <div id="findings-list" class="findings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ci-section">
+        <h2>Drop Into CI in 10 Seconds (Free GitHub Action + SARIF)</h2>
+        <pre><code>name: meterlint
+on: [pull_request]
+jobs:
+  bill-risk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mds-main/meterlint@v1
+        with:
+          fail-on: high
+          comment: true</code></pre>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>
+        Open-source MIT · Built by <a href="https://github.com/mds-main">mds-main</a> ·
+        <a href="https://github.com/mds-main/meterlint/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">Contribute a rule</a>
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
